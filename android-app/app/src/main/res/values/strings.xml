@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Remote Bhi</string>
+    <string name="accessibility_service_desc">Remote Bhi Remote Technical Support: Enables remote tap and swipe guidance only when you explicitly grant session consent.</string>
+</resources>

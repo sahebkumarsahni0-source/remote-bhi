@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: remote-bhi-backend
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt && python manage.py migrate && python manage.py ensure_super_admin && python manage.py collectstatic --noinput
+    startCommand: daphne -b 0.0.0.0 -p $PORT config.asgi:application
+    envVars:
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: DJANGO_ALLOWED_HOSTS
+        value: "*"
+      - key: USE_SQLITE
+        value: "False"
+      - key: JWT_ACCESS_TOKEN_MINUTES
+        value: "43200"
+      - key: JWT_REFRESH_TOKEN_DAYS
+        value: "90"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+
+  - type: web
+    name: remote-bhi-admin
+    runtime: static
+    rootDir: admin-dashboard
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_BASE_URL
+        value: https://remote-bhi-backend.onrender.com/api/v1
